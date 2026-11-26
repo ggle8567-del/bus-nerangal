@@ -573,36 +573,36 @@ window.addEventListener("resize", fitKural);
 const sname = n => lang === "ta" ? n : (STOPS_EN[STOPS.indexOf(n)] || pl(n));
 // Edit this list to add or change buses. Times are 24-hour "HH:MM".
 const BUSES = [
-  {no:"11A", id:"11A-out-05:30", dir:"out", trip:1, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"05:20", arr:"06:30"},
-  {no:"11A", id:"11A-out-07:40", dir:"out", trip:2, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"07:30", arr:"08:40"},
-  {no:"11A", id:"11A-out-09:50", dir:"out", trip:3, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"09:40", arr:"10:40"},
-  {no:"11A", id:"11A-out-11:50", dir:"out", trip:4, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"11:40", arr:"12:40"},
-  {no:"11A", id:"11A-out-13:50", dir:"out", trip:5, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"13:40", arr:"14:40"},
-  {no:"11A", id:"11A-out-15:40", dir:"out", trip:6, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"15:30", arr:"16:40"},
-  {no:"11A", id:"11A-out-17:40", dir:"out", trip:7, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"17:30", arr:"18:30"},
-  {no:"11A", id:"11A-out-20:40", dir:"out", trip:8, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"20:30", arr:"21:30"},
-  {no:"11A", id:"11A-back-06:30", dir:"back", trip:1, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"06:20", arr:"07:20"},
-  {no:"11A", id:"11A-back-08:40", dir:"back", trip:2, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"08:30", arr:"09:30"},
-  {no:"11A", id:"11A-back-10:40", dir:"back", trip:3, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"10:30", arr:"11:30"},
-  {no:"11A", id:"11A-back-12:40", dir:"back", trip:4, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"12:30", arr:"13:30"},
-  {no:"11A", id:"11A-back-14:40", dir:"back", trip:5, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"14:30", arr:"15:30"},
-  {no:"11A", id:"11A-back-16:40", dir:"back", trip:6, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"16:30", arr:"17:30"},
-  {no:"11A", id:"11A-back-18:30", dir:"back", trip:7, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"18:20", arr:"19:30"},
-  {no:"11A", id:"11A-back-21:20", dir:"back", trip:8, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"21:10", arr:"22:20"},
-  {no:"11B", id:"11B-out-06:30", dir:"out", trip:1, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"06:20", arr:"07:40"},
-  {no:"11B", id:"11B-out-08:40", dir:"out", trip:2, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"08:30", arr:"09:40"},
-  {no:"11B", id:"11B-out-10:40", dir:"out", trip:3, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"10:30", arr:"11:40"},
-  {no:"11B", id:"11B-out-12:40", dir:"out", trip:4, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"12:30", arr:"13:40"},
-  {no:"11B", id:"11B-out-14:40", dir:"out", trip:5, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"14:30", arr:"15:40"},
-  {no:"11B", id:"11B-out-16:40", dir:"out", trip:6, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"16:30", arr:"17:40"},
-  {no:"11B", id:"11B-out-18:30", dir:"out", trip:7, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"18:20", arr:"19:30"},
-  {no:"11B", id:"11B-back-07:40", dir:"back", trip:1, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"07:30", arr:"08:30"},
-  {no:"11B", id:"11B-back-09:40", dir:"back", trip:2, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"09:30", arr:"10:30"},
-  {no:"11B", id:"11B-back-11:40", dir:"back", trip:3, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"11:30", arr:"12:30"},
-  {no:"11B", id:"11B-back-13:40", dir:"back", trip:4, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"13:30", arr:"14:30"},
-  {no:"11B", id:"11B-back-15:40", dir:"back", trip:5, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"15:30", arr:"16:30"},
-  {no:"11B", id:"11B-back-17:40", dir:"back", trip:6, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"17:30", arr:"18:30"},
-  {no:"11B", id:"11B-back-20:20", dir:"back", trip:7, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"20:10", arr:"21:20"}
+  {no:"11A", dir:"out", trip:1, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"05:20", arr:"06:30"},
+  {no:"11A", dir:"out", trip:2, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"07:30", arr:"08:40"},
+  {no:"11A", dir:"out", trip:3, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"09:40", arr:"10:40"},
+  {no:"11A", dir:"out", trip:4, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"11:40", arr:"12:40"},
+  {no:"11A", dir:"out", trip:5, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"13:40", arr:"14:40"},
+  {no:"11A", dir:"out", trip:6, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"15:30", arr:"16:40"},
+  {no:"11A", dir:"out", trip:7, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"17:30", arr:"18:30"},
+  {no:"11A", dir:"out", trip:8, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"20:30", arr:"21:30"},
+  {no:"11A", dir:"back", trip:1, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"06:20", arr:"07:20"},
+  {no:"11A", dir:"back", trip:2, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"08:30", arr:"09:30"},
+  {no:"11A", dir:"back", trip:3, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"10:30", arr:"11:30"},
+  {no:"11A", dir:"back", trip:4, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"12:30", arr:"13:30"},
+  {no:"11A", dir:"back", trip:5, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"14:30", arr:"15:30"},
+  {no:"11A", dir:"back", trip:6, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"16:30", arr:"17:30"},
+  {no:"11A", dir:"back", trip:7, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"18:20", arr:"19:30"},
+  {no:"11A", dir:"back", trip:8, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"21:10", arr:"22:20"},
+  {no:"11B", dir:"out", trip:1, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"06:20", arr:"07:40"},
+  {no:"11B", dir:"out", trip:2, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"08:30", arr:"09:40"},
+  {no:"11B", dir:"out", trip:3, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"10:30", arr:"11:40"},
+  {no:"11B", dir:"out", trip:4, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"12:30", arr:"13:40"},
+  {no:"11B", dir:"out", trip:5, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"14:30", arr:"15:40"},
+  {no:"11B", dir:"out", trip:6, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"16:30", arr:"17:40"},
+  {no:"11B", dir:"out", trip:7, from:"இறையமங்கலம்", to:"திருச்செங்கோடு", dep:"18:20", arr:"19:30"},
+  {no:"11B", dir:"back", trip:1, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"07:30", arr:"08:30"},
+  {no:"11B", dir:"back", trip:2, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"09:30", arr:"10:30"},
+  {no:"11B", dir:"back", trip:3, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"11:30", arr:"12:30"},
+  {no:"11B", dir:"back", trip:4, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"13:30", arr:"14:30"},
+  {no:"11B", dir:"back", trip:5, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"15:30", arr:"16:30"},
+  {no:"11B", dir:"back", trip:6, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"17:30", arr:"18:30"},
+  {no:"11B", dir:"back", trip:7, from:"திருச்செங்கோடு", to:"இறையமங்கலம்", dep:"20:10", arr:"21:20"}
 ];
 const STOPS = ["இறையமங்கலம்","முனியப்பன் பாளையம்","மொளசி","அரசின் உயர்நிலைப் பள்ளி, மொளசி","வக்கீல் தோட்டம்","முதலப்பாளையம்","ராயக்காவலசு","ஆண்டிவலசு","பிரிதி","பன்னீர்குத்திபாளையம்","ரைஸ்மில்","புளியங்காடு","வேட்டுவபாளையம்","சிறுமொளசி","சமத்துவபுரம்","நாடார்காலனி","சுண்டமேடு","காந்திநகர்","கரட்டப்பாளையம் போலீஸ் ஸ்டேஷன்","கரட்டப்பாளையம்","வால்டர் கேட்","CHP காலனி","கிருஷ்ணா Hospital","ஈரோடு Road","பழைய பஸ் ஸ்டாண்ட்","திருச்செங்கோடு பஸ் ஸ்டாண்ட்"];
 const KEY = "stopTimes:v1";
@@ -1923,6 +1923,108 @@ setTimeout(() => { const s = $("splash"); s.classList.add("hide"); setTimeout(()
       $(".dg-snd").addEventListener("click", function () { mute = !mute; this.textContent = mute ? "🔇" : "🔊"; });
       hud(); raf = requestAnimationFrame(loop);
     }
+  } catch (e) {}
+})();
+</script>
+<script>
+/* Website link: adds a "Website" entry to the side menu that opens the download website. */
+(function(){
+  try {
+    var SITE_URL = "https://ggle8567-del.github.io/perunthu-nerangal/";
+    var T = { ta: "🌐 இணையதளம் · APK பதிவிறக்கம்", en: "🌐 Website · APK download", hi: "🌐 वेबसाइट · APK डाउनलोड", te: "🌐 వెబ్‌సైట్ · APK డౌన్‌లోడ్", kn: "🌐 ವೆಬ್‌ಸೈಟ್ · APK ಡೌನ್‌ಲೋಡ್", ml: "🌐 വെബ്സൈറ്റ് · APK ഡൗൺലോഡ്" };
+    function label() { var l = "ta"; try { l = localStorage.getItem("lang:v1") || "ta"; } catch (e) {} return T[l] || T.ta; }
+    function openSite() {
+      var B = window.AndroidBridge;                                                   // inside the Android app: use its own openUrl
+      if (B && typeof B.openUrl === "function") { try { B.openUrl(SITE_URL); return; } catch (e) {} }
+      var w = window.open(SITE_URL, "_blank", "noopener"); if (!w) location.href = SITE_URL;
+    }
+    var anchor = document.getElementById("dGame") || document.getElementById("dFb");
+    if (!anchor || !anchor.parentNode) return;
+    var b = document.createElement("button"); b.className = "lm"; b.id = "dSite"; b.textContent = label();
+    anchor.parentNode.insertBefore(b, anchor.nextSibling);
+    b.addEventListener("click", function () { if (typeof closeDrawer === "function") closeDrawer(); openSite(); });
+    var m = document.getElementById("menuBtn"); if (m) m.addEventListener("click", function () { b.textContent = label(); });
+  } catch (e) {}
+})();
+</script>
+<script>
+/* Second route: Erode → Perundurai (town bus via Mullamparappu). Adds a route switch under the header and a separate page for it. */
+(function(){
+  try {
+    var TIMES = ["04:55", "08:05", "11:38", "12:50", "14:20", "16:58", "18:15", "19:55", "21:05"];
+    var N = {
+      ta: { r: "ஈரோடு ➔ பெருந்துறை", bus: "டவுன் பஸ் [வழி: முள்ளாம்பரப்பு]", next: "அடுத்த பேருந்து", inn: "இன்னும்", now: "இப்போது புறப்படுகிறது", first: "முதல் பேருந்து", last: "கடைசிப் பேருந்து", done: "முடிந்தது", tag: "அடுத்தது", over: "இன்றைய பேருந்துகள் முடிந்தன", tom: "நாளை முதல் பேருந்து", all: "இன்றைய பேருந்துகள்" },
+      en: { r: "Erode ➔ Perundurai", bus: "Town Bus [via Mullamparappu]", next: "Next bus", inn: "In", now: "Leaving now", first: "First bus", last: "Last bus", done: "Departed", tag: "Next", over: "Today's buses are over", tom: "First bus tomorrow", all: "All buses" },
+      hi: { r: "इरोड ➔ पेरुंदुरै", bus: "टाउन बस [वाया मुल्लमपरप्पु]", next: "अगली बस", inn: "अब से", now: "अभी रवाना हो रही है", first: "पहली बस", last: "आख़िरी बस", done: "जा चुकी", tag: "अगली", over: "आज की बसें खत्म हो गईं", tom: "कल की पहली बस", all: "सभी बसें" },
+      te: { r: "ఈరోడ్ ➔ పెరుందురై", bus: "టౌన్ బస్ [వయా ముళ్లంపరప్పు]", next: "తదుపరి బస్సు", inn: "ఇంకా", now: "ఇప్పుడే బయలుదేరుతోంది", first: "మొదటి బస్సు", last: "చివరి బస్సు", done: "వెళ్లిపోయింది", tag: "తదుపరి", over: "ఈరోజు బస్సులు ముగిశాయి", tom: "రేపు మొదటి బస్సు", all: "అన్ని బస్సులు" },
+      kn: { r: "ಈರೋಡ್ ➔ ಪೆರುಂದುರೈ", bus: "ಟೌನ್ ಬಸ್ [ಮಾರ್ಗ: ಮುಳ್ಳಂಪರಪ್ಪು]", next: "ಮುಂದಿನ ಬಸ್", inn: "ಇನ್ನು", now: "ಈಗ ಹೊರಡುತ್ತಿದೆ", first: "ಮೊದಲ ಬಸ್", last: "ಕೊನೆಯ ಬಸ್", done: "ಹೊರಟುಹೋಗಿದೆ", tag: "ಮುಂದಿನದು", over: "ಇಂದಿನ ಬಸ್‌ಗಳು ಮುಗಿದಿವೆ", tom: "ನಾಳೆ ಮೊದಲ ಬಸ್", all: "ಎಲ್ಲಾ ಬಸ್‌ಗಳು" },
+      ml: { r: "ഈറോഡ് ➔ പെരുന്തുറൈ", bus: "ടൗൺ ബസ് [വഴി: മുള്ളമ്പരപ്പ്]", next: "അടുത്ത ബസ്", inn: "ഇനി", now: "ഇപ്പോൾ പുറപ്പെടുന്നു", first: "ആദ്യ ബസ്", last: "അവസാന ബസ്", done: "പോയി", tag: "അടുത്തത്", over: "ഇന്നത്തെ ബസുകൾ കഴിഞ്ഞു", tom: "നാളെ ആദ്യ ബസ്", all: "എല്ലാ ബസുകളും" }
+    };
+    function lg() { var l = (typeof lang === "string" && lang) || "ta"; return N[l] ? l : "ta"; }
+    function F(t) { return typeof fmt === "function" ? fmt(t) : t; }
+    function M(t) { var p = t.split(":"); return (+p[0]) * 60 + (+p[1]); }
+    function H(d) { if (typeof human === "function") { try { return human(d); } catch (e) {} } return d + " min"; }
+    function nowMin() { var d = new Date(); return d.getHours() * 60 + d.getMinutes(); }
+    function nextIndex(now) { for (var i = 0; i < TIMES.length; i++) if (M(TIMES[i]) >= now) return i; return -1; }
+
+    var wrap = document.querySelector(".wrap"), head = wrap && wrap.querySelector(".appbar");
+    if (!wrap || !head) return;
+
+    var css = document.createElement("style");
+    css.textContent =
+      "#rtTabs{display:flex;gap:6px;overflow:hidden;white-space:nowrap;padding:12px 0 2px;font-size:14px}" +
+      ".rt{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 13px;font:inherit;font-weight:600;cursor:pointer}" +
+      ".rt[aria-pressed='true']{background:var(--green);border-color:var(--green);color:var(--bg)}" +
+      ".wrap.r2>*:not(.appbar):not(#rtTabs):not(#route2){display:none!important}" +
+      "#route2[hidden]{display:none}" +
+      ".r2-hero{background:linear-gradient(135deg,#0f5c45,#22a07a);color:#fff;border-radius:20px;padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 10px 26px rgba(15,92,69,.35)}" +
+      ".r2-route{font-size:1.15rem;font-weight:800}.r2-via{opacity:.88;font-size:.86rem;margin:3px 0 12px}.r2-lbl{opacity:.85;font-size:.8rem}" +
+      ".r2-big{font-size:2.3rem;font-weight:800;line-height:1.15;margin:2px 0}.r2-in{font-size:.95rem;font-weight:600}" +
+      ".r2-h{margin:4px 2px 10px;font-weight:700;font-size:.85rem;color:var(--muted)}" +
+      ".r2-i{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}" +
+      ".r2-t{font-size:1.2rem;font-weight:800;min-width:92px}.r2-n{font-size:.9rem;line-height:1.4}" +
+      ".r2-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.r2-tag{font-size:.74rem;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--soft);color:var(--ink)}" +
+      ".r2-tag.g{background:var(--green);color:var(--bg)}.r2-i.done{opacity:.5}.r2-i.nx{border-color:var(--green);box-shadow:0 0 0 2px var(--green) inset}";
+    document.head.appendChild(css);
+
+    var tabs = document.createElement("div"); tabs.id = "rtTabs"; tabs.setAttribute("role", "group");
+    tabs.innerHTML = '<button class="rt" type="button" data-r="1" aria-pressed="true"></button><button class="rt" type="button" data-r="2" aria-pressed="false"></button>';
+    var chipsEl = document.getElementById("chips");                                   // route switch sits just under the search box
+    if (chipsEl && chipsEl.parentNode) chipsEl.parentNode.insertBefore(tabs, chipsEl); else head.parentNode.insertBefore(tabs, head.nextSibling);
+    var sec = document.createElement("section"); sec.id = "route2"; sec.hidden = true; sec.setAttribute("aria-label", "Erode - Perundurai");
+    tabs.parentNode.insertBefore(sec, tabs.nextSibling);
+    var b1 = tabs.querySelector('[data-r="1"]'), b2 = tabs.querySelector('[data-r="2"]'), lastKey = "";
+
+    function placeNames() { try { var l = lg(), p = PLACE && PLACE[l]; if (p) return p[0] + " ⇄ " + p[1]; } catch (e) {} return "இறையமங்கலம் ⇄ திருச்செங்கோடு"; }
+    function fit() {                                                                  // both tabs on one line: shrink the text until nothing overflows
+      var fs = 14; tabs.style.fontSize = fs + "px";
+      while (tabs.scrollWidth > tabs.clientWidth + 1 && fs > 8) { fs -= .5; tabs.style.fontSize = fs + "px"; }
+    }
+    function paint() {
+      var l = lg(), t = N[l], now = nowMin(), key = l + "|" + now + "|" + wrap.classList.contains("r2"), ch = false;
+      if (b1.textContent !== placeNames()) { b1.textContent = placeNames(); ch = true; }
+      if (b2.textContent !== t.r) { b2.textContent = t.r; ch = true; }
+      if (ch) fit();
+      if (sec.hidden || key === lastKey) return; lastKey = key;
+      var ni = nextIndex(now), hero, d;
+      if (ni < 0) hero = '<div class="r2-lbl">' + t.over + '</div><div class="r2-lbl" style="margin-top:8px">' + t.tom + '</div><div class="r2-big">' + F(TIMES[0]) + '</div>';
+      else { d = M(TIMES[ni]) - now; hero = '<div class="r2-lbl">' + t.next + '</div><div class="r2-big">' + F(TIMES[ni]) + '</div><div class="r2-in">' + (d <= 0 ? t.now : t.inn + " " + H(d)) + '</div>'; }
+      var list = TIMES.map(function (x, i) {
+        var cls = "r2-i" + (ni < 0 || i < ni ? " done" : "") + (i === ni ? " nx" : ""), tags = "";
+        if (i === 0) tags += '<span class="r2-tag">' + t.first + '</span>';
+        if (i === TIMES.length - 1) tags += '<span class="r2-tag">' + t.last + '</span>';
+        if (i === ni) tags += '<span class="r2-tag g">' + t.tag + '</span>'; else if (ni < 0 || i < ni) tags += '<span class="r2-tag">' + t.done + '</span>';
+        return '<div class="' + cls + '"><div class="r2-t">' + F(x) + '</div><div class="r2-n">' + t.bus + '<div class="r2-tags">' + tags + '</div></div></div>';
+      }).join("");
+      sec.innerHTML = '<div class="r2-hero"><div class="r2-route">' + t.r + '</div><div class="r2-via">' + t.bus + '</div>' + hero + '</div><div class="r2-h">' + t.all + ' (' + TIMES.length + ')</div>' + list;
+    }
+    function show(r) {
+      var two = r === "2"; wrap.classList.toggle("r2", two); sec.hidden = !two;
+      b1.setAttribute("aria-pressed", String(!two)); b2.setAttribute("aria-pressed", String(two)); lastKey = ""; paint();
+      if (two) window.scrollTo(0, 0);
+    }
+    tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (b) show(b.getAttribute("data-r")); });
+    window.addEventListener("resize", fit); paint(); setInterval(paint, 1500);
   } catch (e) {}
 })();
 </script>
