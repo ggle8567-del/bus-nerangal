@@ -382,7 +382,7 @@ const localStorage = (() => {
   if (!(B && B.loadAll && B.saveAll)){
     if (real) return real;
     const m = {};
-    return { getItem:k => k in m ? m[k] : null, setItem:(k, v) => { m[k] = String(v); }, removeItem:k => { delete m[k]; }, clear:() => { for (const k in m) delete m[k]; }, key:i => Object.keys(m)[i] ?? null, get length(){ return Object.keys(m).length; } };
+    return { getItem:k => k in m ? m[k] : null, setItem:(k, v) => { m[k] = String(v); }, removeItem:k => { delete m[k]; }, clear:() => { for (const k in m) delete m[k]; }, key:i => (Object.keys(m)[i] === undefined ? null : Object.keys(m)[i]), get length(){ return Object.keys(m).length; } };
   }
   let data = {}; try { data = JSON.parse(B.loadAll() || "{}"); } catch(e) {}
   try { if (real) for (let i = 0; i < real.length; i++){ const k = real.key(i); if (!(k in data)) data[k] = real.getItem(k); } } catch(e) {}
@@ -396,7 +396,7 @@ const localStorage = (() => {
     setItem:(k, v) => { data[k] = String(v); sched(); },
     removeItem:k => { delete data[k]; sched(); },
     clear:() => { data = {}; sched(); },
-    key:i => Object.keys(data)[i] ?? null,
+    key:i => (Object.keys(data)[i] === undefined ? null : Object.keys(data)[i]),
     get length(){ return Object.keys(data).length; }
   };
 })();
