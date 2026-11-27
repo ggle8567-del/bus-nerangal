@@ -1933,10 +1933,39 @@ setTimeout(() => { const s = $("splash"); s.classList.add("hide"); setTimeout(()
     var SITE_URL = "https://ggle8567-del.github.io/perunthu-nerangal/";
     var T = { ta: "🌐 இணையதளம் · APK பதிவிறக்கம்", en: "🌐 Website · APK download", hi: "🌐 वेबसाइट · APK डाउनलोड", te: "🌐 వెబ్‌సైట్ · APK డౌన్‌లోడ్", kn: "🌐 ವೆಬ್‌ಸೈಟ್ · APK ಡೌನ್‌ಲೋಡ್", ml: "🌐 വെബ്സൈറ്റ് · APK ഡൗൺലോഡ്" };
     function label() { var l = "ta"; try { l = localStorage.getItem("lang:v1") || "ta"; } catch (e) {} return T[l] || T.ta; }
+    var FB = { ta: ["இணையதள இணைப்பு", "நகலெடு", "இங்கே திற", "மூடு", "நகலெடுக்கப்பட்டது ✔"], en: ["Website link", "Copy", "Open here", "Close", "Copied ✔"] };
+    function fbT() { var l = "ta"; try { l = localStorage.getItem("lang:v1") || "ta"; } catch (e) {} return FB[l] || (l === "ta" ? FB.ta : FB.en); }
+    function copyText(t, done) {
+      function legacy() { try { var x = document.createElement("textarea"); x.value = t; x.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(x); x.select(); x.setSelectionRange(0, 9999); var ok = document.execCommand("copy"); x.remove(); if (ok) done(); } catch (e) {} }
+      try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, legacy); return; } } catch (e) {}
+      legacy();
+    }
+    function showFallback() {
+      var old = document.getElementById("siteFb"); if (old) old.remove();
+      var t = fbT(), d = document.createElement("div"); d.id = "siteFb";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;bottom:0;z-index:300;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)";
+      d.innerHTML = '<div style="width:100%;max-width:640px;background:var(--card,#fff);color:var(--ink,#111);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box">'
+        + '<div style="font-weight:700;margin-bottom:10px">' + t[0] + '</div>'
+        + '<div style="word-break:break-all;user-select:text;-webkit-user-select:text;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:12px;margin-bottom:12px;font-size:.9rem">' + SITE_URL + '</div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+        + '<button id="sfCopy" style="flex:1;min-width:90px;padding:11px;border:0;border-radius:12px;background:var(--green,#0f5c45);color:#fff;font:inherit;font-weight:600">' + t[1] + '</button>'
+        + '<button id="sfOpen" style="flex:1;min-width:90px;padding:11px;border:1px solid var(--line,#ccc);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:600">' + t[2] + '</button>'
+        + '<button id="sfClose" style="flex:1;min-width:90px;padding:11px;border:1px solid var(--line,#ccc);border-radius:12px;background:transparent;color:inherit;font:inherit">' + t[3] + '</button>'
+        + '</div></div>';
+      document.body.appendChild(d);
+      d.addEventListener("click", function (e) { if (e.target === d) d.remove(); });
+      document.getElementById("sfClose").addEventListener("click", function () { d.remove(); });
+      document.getElementById("sfOpen").addEventListener("click", function () { location.href = SITE_URL; });
+      document.getElementById("sfCopy").addEventListener("click", function () { var btn = this; copyText(SITE_URL, function () { btn.textContent = t[4]; }); });
+    }
     function openSite() {
-      var B = window.AndroidBridge;                                                   // inside the Android app: use its own openUrl
-      if (B && typeof B.openUrl === "function") { try { B.openUrl(SITE_URL); return; } catch (e) {} }
-      var w = window.open(SITE_URL, "_blank", "noopener"); if (!w) location.href = SITE_URL;
+      var left = false, B = window.AndroidBridge;
+      function gone() { left = true; }
+      document.addEventListener("visibilitychange", gone, { once: true }); window.addEventListener("pagehide", gone, { once: true });
+      if (B && typeof B.openUrl === "function") { try { B.openUrl(SITE_URL); } catch (e) {} }   // inside the Android app
+      else { try { window.open(SITE_URL, "_blank"); } catch (e) {} }
+      // If nothing took the user away from this page shortly after, the link did not open: show it so it can be copied or opened here.
+      setTimeout(function () { if (!left && !document.hidden) showFallback(); }, 1500);
     }
     var anchor = document.getElementById("dGame") || document.getElementById("dFb");
     if (!anchor || !anchor.parentNode) return;
