@@ -1927,52 +1927,92 @@ setTimeout(() => { const s = $("splash"); s.classList.add("hide"); setTimeout(()
 })();
 </script>
 <script>
-/* Website link: adds a "Website" entry to the side menu that opens the download website. */
+/* Website link + Share: menu entries "Website · APK download" and "Share". Open the link in the phone's browser; share via the system share sheet, else app buttons. */
 (function(){
   try {
     var SITE_URL = "https://ggle8567-del.github.io/perunthu-nerangal/";
     var T = { ta: "🌐 இணையதளம் · APK பதிவிறக்கம்", en: "🌐 Website · APK download", hi: "🌐 वेबसाइट · APK डाउनलोड", te: "🌐 వెబ్‌సైట్ · APK డౌన్‌లోడ్", kn: "🌐 ವೆಬ್‌ಸೈಟ್ · APK ಡೌನ್‌ಲೋಡ್", ml: "🌐 വെബ്സൈറ്റ് · APK ഡൗൺലോഡ്" };
-    function label() { var l = "ta"; try { l = localStorage.getItem("lang:v1") || "ta"; } catch (e) {} return T[l] || T.ta; }
-    var FB = { ta: ["இணையதள இணைப்பு", "நகலெடு", "இங்கே திற", "மூடு", "நகலெடுக்கப்பட்டது ✔"], en: ["Website link", "Copy", "Open here", "Close", "Copied ✔"] };
-    function fbT() { var l = "ta"; try { l = localStorage.getItem("lang:v1") || "ta"; } catch (e) {} return FB[l] || (l === "ta" ? FB.ta : FB.en); }
+    var S = { ta: "📤 நண்பர்களுக்கு பகிர்", en: "📤 Share with friends", hi: "📤 दोस्तों को शेयर करें", te: "📤 స్నేహితులకు షేర్ చేయండి", kn: "📤 ಸ್ನೇಹಿತರಿಗೆ ಹಂಚಿಕೊಳ್ಳಿ", ml: "📤 കൂട്ടുകാർക്ക് പങ്കിടുക" };
+    var UI = {
+      ta: { link: "இணைப்பு", share: "பகிர்", copy: "நகலெடு", copied: "நகலெடுக்கப்பட்டது ✔", openb: "பிரவுசரில் திற", close: "மூடு", msg: "பேருந்து நேரங்கள் ஆப் – இறையமங்கலம் ⇄ திருச்செங்கோடு பேருந்து நேரங்களை உடனே தெரிந்துகொள்ளுங்கள். டவுன்லோட் / இணையதளம்:", mail: "மின்னஞ்சல்" },
+      en: { link: "Link", share: "Share", copy: "Copy", copied: "Copied ✔", openb: "Open in browser", close: "Close", msg: "Bus Times app – check Iraiyamangalam ⇄ Tiruchengode bus times instantly. Download / website:", mail: "Email" }
+    };
+    function lang() { var l = "ta"; try { l = localStorage.getItem("lang:v1") || "ta"; } catch (e) {} return l; }
+    function ui() { return UI[lang()] || UI.en; }
+    function label() { return T[lang()] || T.ta; }
+    function slabel() { return S[lang()] || S.ta; }
+    function bridge() { return window.AndroidBridge; }
     function copyText(t, done) {
       function legacy() { try { var x = document.createElement("textarea"); x.value = t; x.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(x); x.select(); x.setSelectionRange(0, 9999); var ok = document.execCommand("copy"); x.remove(); if (ok) done(); } catch (e) {} }
       try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(t).then(done, legacy); return; } } catch (e) {}
       legacy();
     }
-    function showFallback() {
-      var old = document.getElementById("siteFb"); if (old) old.remove();
-      var t = fbT(), d = document.createElement("div"); d.id = "siteFb";
-      d.style.cssText = "position:fixed;left:0;right:0;top:0;bottom:0;z-index:300;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)";
-      d.innerHTML = '<div style="width:100%;max-width:640px;background:var(--card,#fff);color:var(--ink,#111);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box">'
-        + '<div style="font-weight:700;margin-bottom:10px">' + t[0] + '</div>'
-        + '<div style="word-break:break-all;user-select:text;-webkit-user-select:text;padding:10px 12px;border:1px solid var(--line,#ccc);border-radius:12px;margin-bottom:12px;font-size:.9rem">' + SITE_URL + '</div>'
-        + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
-        + '<button id="sfCopy" style="flex:1;min-width:90px;padding:11px;border:0;border-radius:12px;background:var(--green,#0f5c45);color:#fff;font:inherit;font-weight:600">' + t[1] + '</button>'
-        + '<button id="sfOpen" style="flex:1;min-width:90px;padding:11px;border:1px solid var(--line,#ccc);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:600">' + t[2] + '</button>'
-        + '<button id="sfClose" style="flex:1;min-width:90px;padding:11px;border:1px solid var(--line,#ccc);border-radius:12px;background:transparent;color:inherit;font:inherit">' + t[3] + '</button>'
-        + '</div></div>';
-      document.body.appendChild(d);
-      d.addEventListener("click", function (e) { if (e.target === d) d.remove(); });
-      document.getElementById("sfClose").addEventListener("click", function () { d.remove(); });
-      document.getElementById("sfOpen").addEventListener("click", function () { location.href = SITE_URL; });
-      document.getElementById("sfCopy").addEventListener("click", function () { var btn = this; copyText(SITE_URL, function () { btn.textContent = t[4]; }); });
-    }
-    function openSite() {
-      var left = false, B = window.AndroidBridge;
+    // Open any URL outside the page: the app's own bridge first (system browser / app), then the browser's normal way.
+    function openExternal(url, onFail) {
+      var left = false, B = bridge();
       function gone() { left = true; }
       document.addEventListener("visibilitychange", gone, { once: true }); window.addEventListener("pagehide", gone, { once: true });
-      if (B && typeof B.openUrl === "function") { try { B.openUrl(SITE_URL); } catch (e) {} }   // inside the Android app
-      else { try { window.open(SITE_URL, "_blank"); } catch (e) {} }
-      // If nothing took the user away from this page shortly after, the link did not open: show it so it can be copied or opened here.
-      setTimeout(function () { if (!left && !document.hidden) showFallback(); }, 1500);
+      var web = /^https?:/i.test(url);
+      if (B && typeof B.openUrl === "function") { try { B.openUrl(url); } catch (e) {} }
+      else if (web) { try { window.open(url, "_blank"); } catch (e) {} }
+      else { location.href = url; return; }
+      if (onFail) setTimeout(function () { if (!left && !document.hidden) onFail(); }, 1500);
     }
+    function shareText() { return ui().msg + " " + SITE_URL; }
+    function nativeShare() {                       // returns true if a system share sheet was started
+      var B = bridge(), txt = shareText();
+      if (B) {
+        var names = ["shareText", "share", "shareUrl"];
+        for (var i = 0; i < names.length; i++) if (typeof B[names[i]] === "function") { try { B[names[i]](txt); return true; } catch (e) {} }
+      }
+      if (navigator.share) { try { navigator.share({ title: document.title, text: ui().msg, url: SITE_URL }).catch(function (e) { if (!e || e.name !== "AbortError") showSheet(); }); return true; } catch (e) {} }
+      return false;
+    }
+    function showSheet() {
+      var old = document.getElementById("siteFb"); if (old) old.remove();
+      var u = ui(), q = encodeURIComponent, txt = shareText(), d = document.createElement("div"); d.id = "siteFb";
+      d.style.cssText = "position:fixed;left:0;right:0;top:0;bottom:0;z-index:300;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.55)";
+      var apps = [
+        ["WhatsApp", "#25D366", "W", "https://wa.me/?text=" + q(txt)],
+        ["Telegram", "#229ED9", "T", "https://t.me/share/url?url=" + q(SITE_URL) + "&text=" + q(u.msg)],
+        ["Facebook", "#1877F2", "f", "https://www.facebook.com/sharer/sharer.php?u=" + q(SITE_URL)],
+        ["X", "#111111", "X", "https://twitter.com/intent/tweet?text=" + q(txt)],
+        ["SMS", "#34A853", "💬", "sms:?body=" + q(txt)],
+        [u.mail, "#EA4335", "✉", "mailto:?subject=" + q(document.title) + "&body=" + q(txt)]
+      ];
+      var grid = apps.map(function (a, i) {
+        return '<button data-i="' + i + '" style="display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:transparent;color:inherit;font:inherit;font-size:.78rem;padding:4px">'
+          + '<span style="width:52px;height:52px;border-radius:50%;background:' + a[1] + ';color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.25rem">' + a[2] + '</span>' + a[0] + '</button>';
+      }).join("");
+      d.innerHTML = '<div style="width:100%;max-width:640px;background:var(--card,#fff);color:var(--ink,#111);border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px));box-sizing:border-box">'
+        + '<div style="font-weight:700;margin-bottom:10px">' + u.share + '</div>'
+        + '<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px">' + grid + '</div>'
+        + '<div style="word-break:break-all;padding:9px 12px;border:1px solid var(--line,#ccc);border-radius:12px;margin-bottom:12px;font-size:.85rem">' + SITE_URL + '</div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+        + '<button id="sfCopy" style="flex:1;min-width:90px;padding:11px;border:0;border-radius:12px;background:var(--green,#0f5c45);color:#fff;font:inherit;font-weight:600">' + u.copy + '</button>'
+        + '<button id="sfOpen" style="flex:1;min-width:90px;padding:11px;border:1px solid var(--line,#ccc);border-radius:12px;background:transparent;color:inherit;font:inherit;font-weight:600">' + u.openb + '</button>'
+        + '<button id="sfClose" style="flex:1;min-width:90px;padding:11px;border:1px solid var(--line,#ccc);border-radius:12px;background:transparent;color:inherit;font:inherit">' + u.close + '</button>'
+        + '</div></div>';
+      document.body.appendChild(d);
+      d.addEventListener("click", function (e) {
+        if (e.target === d) { d.remove(); return; }
+        var b = e.target.closest && e.target.closest("button[data-i]"); if (b) openExternal(apps[+b.getAttribute("data-i")][3]);
+      });
+      document.getElementById("sfClose").addEventListener("click", function () { d.remove(); });
+      document.getElementById("sfOpen").addEventListener("click", function () { openExternal(SITE_URL); });
+      document.getElementById("sfCopy").addEventListener("click", function () { var btn = this; copyText(SITE_URL, function () { btn.textContent = u.copied; }); });
+    }
+    function openSite() { openExternal(SITE_URL, showSheet); }
+    function shareApp() { if (!nativeShare()) showSheet(); }
     var anchor = document.getElementById("dGame") || document.getElementById("dFb");
     if (!anchor || !anchor.parentNode) return;
     var b = document.createElement("button"); b.className = "lm"; b.id = "dSite"; b.textContent = label();
     anchor.parentNode.insertBefore(b, anchor.nextSibling);
+    var sb = document.createElement("button"); sb.className = "lm"; sb.id = "dShare"; sb.textContent = slabel();
+    b.parentNode.insertBefore(sb, b.nextSibling);
     b.addEventListener("click", function () { if (typeof closeDrawer === "function") closeDrawer(); openSite(); });
-    var m = document.getElementById("menuBtn"); if (m) m.addEventListener("click", function () { b.textContent = label(); });
+    sb.addEventListener("click", function () { if (typeof closeDrawer === "function") closeDrawer(); shareApp(); });
+    var m = document.getElementById("menuBtn"); if (m) m.addEventListener("click", function () { b.textContent = label(); sb.textContent = slabel(); });
   } catch (e) {}
 })();
 </script>
