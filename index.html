@@ -128,7 +128,7 @@ header,#dateBar{animation:up .6s cubic-bezier(.2,.8,.2,1) both}
 .s-orbs .o1{width:150px;height:150px;left:calc(50% - 120px);top:27%;background:radial-gradient(circle at 32% 30%,#ffe08a,#f2b230 62%,transparent 72%)}
 .s-orbs .o2{width:170px;height:170px;left:calc(50% - 20px);top:35%;background:radial-gradient(circle at 32% 30%,#9ff5d2,#1fa77a 62%,transparent 72%);animation-delay:-2s}
 .s-orbs .o3{width:120px;height:120px;left:calc(50% - 90px);top:55%;background:radial-gradient(circle at 32% 30%,#ffb199,#e5533d 62%,transparent 72%);animation-delay:-3.2s}
-.s-logo{position:relative;width:min(250px,64vw);aspect-ratio:1/1;border-radius:27.5%;box-shadow:0 28px 54px rgba(0,0,0,.34),0 0 0 1px rgba(255,255,255,.14);
+.s-logo{position:relative;width:min(148px,40vw);aspect-ratio:1/1;border-radius:27.5%;box-shadow:0 18px 38px rgba(0,0,0,.3),0 0 0 1px rgba(255,255,255,.14);
   animation:logoIn 1.15s cubic-bezier(.22,.8,.25,1) both,float 3.2s ease-in-out 1.3s infinite alternate;will-change:transform,opacity}
 .s-logo img{display:block;width:100%;height:100%;border-radius:27.5%;-webkit-user-drag:none;user-select:none}
 .s-logo .hl{position:absolute;width:26%;height:26%;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;opacity:0;
@@ -420,6 +420,28 @@ html::before{content:"";position:fixed;z-index:0;width:60vmax;height:60vmax;bord
 :root #drawer{background:color-mix(in srgb,var(--bg) 78%,transparent)}
 :root .appbar{background:color-mix(in srgb,var(--bg) 58%,transparent)}
 :root .sbox input,:root .sbox select,:root .pcard select,:root .pcard input[type=text],:root .pcard input[type=tel],:root .pcard input[type=time],:root .fta{background:color-mix(in srgb,var(--bg) 80%,transparent);border-color:var(--line)}
+
+/* ===== Glass effect setting (Menu > Glass effect) ===== */
+.glrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 24px 6px;font-weight:700}
+.sw{position:relative;flex:none;width:54px;height:31px;padding:0;border-radius:999px;border:1px solid var(--line);background:var(--line);cursor:pointer;transition:background .2s,border-color .2s}
+.sw i{position:absolute;top:2px;left:2px;width:25px;height:25px;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.3);transition:transform .2s}
+.sw[aria-checked="true"]{background:var(--green);border-color:var(--green)}
+.sw[aria-checked="true"] i{transform:translateX(23px)}
+.glprev{display:flex;gap:10px;padding:6px 20px 16px}
+.gltile{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px;border-radius:14px;border:2px solid transparent;background:transparent;font:inherit;color:var(--ink);cursor:pointer}
+.gltile.sel{border-color:var(--green)}
+.glmini{position:relative;display:block;width:100%;height:78px;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 24% 32%,#ffd45e 0 22%,transparent 23%),radial-gradient(circle at 78% 72%,#2fbf8f 0 28%,transparent 29%),radial-gradient(circle at 62% 18%,#5aa0ff 0 17%,transparent 18%),#d6ebe0}
+.glmini em{position:absolute;left:12%;right:12%;top:25%;bottom:25%;border-radius:10px}
+.glmini.on em{background:rgba(255,255,255,.26);border:1px solid rgba(255,255,255,.85);-webkit-backdrop-filter:blur(6px) saturate(170%);backdrop-filter:blur(6px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 14px rgba(0,0,0,.12)}
+.glmini.off em{background:#fff;border:1px solid #d5dfd9;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* Glass OFF: flat, solid surfaces (no blur, no colour orbs) */
+html:root.noglass{--glass:var(--card);--gblur:none;--gbrd:var(--line);--gsh:0 1px 3px rgba(0,0,0,.08);--gspec:0 0 0 0 transparent}
+html:root.noglass body::before,html:root.noglass body::after,html:root.noglass::before{display:none}
+html:root.noglass .sheet,html:root.noglass #scrim{background:rgba(0,0,0,.5);-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root.noglass .sbox,html:root.noglass .langmenu,html:root.noglass .pcard,html:root.noglass #drawer{background:var(--card);-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root.noglass .page,html:root.noglass .appbar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+html:root.noglass .phead{background:linear-gradient(135deg,#0f5c45,#1f9d74)}
+html:root.noglass .chip:not([aria-pressed="true"]),html:root.noglass .rt:not([aria-pressed="true"]){background:var(--card)}
 </style>
 </head>
 <body>
@@ -473,6 +495,11 @@ html::before{content:"";position:fixed;z-index:0;width:60vmax;height:60vmax;bord
   <div class="accbody" id="langmenu" role="menu"></div>
   <button class="acc" id="accTheme" aria-expanded="false" aria-controls="themeList"><span id="accThemeT"></span><span class="accv" id="accThemeV"></span><span class="chev">▾</span></button>
   <div class="accbody" id="themeList" role="menu"></div>
+  <div class="glrow"><span id="glT"></span><button class="sw" id="glSw" role="switch" aria-checked="true"><i></i></button></div>
+  <div class="glprev">
+    <button class="gltile" data-g="on"><span class="glmini on"><em></em></span><b id="glOn"></b></button>
+    <button class="gltile" data-g="off"><span class="glmini off"><em></em></span><b id="glOff"></b></button>
+  </div>
   <div class="dsec"></div>
   <button class="lm" id="dHist"></button>
   <button class="lm" id="dFb"></button>
@@ -955,6 +982,19 @@ function applyTheme(){
   $("accThemeV").textContent = T_ICON[theme];
 }
 applyTheme();
+const GL_T = {ta:["கிளாஸ் எஃபெக்ட்","ஆன்","ஆஃப்"], en:["Glass effect","On","Off"], hi:["ग्लास इफ़ेक्ट","चालू","बंद"], te:["గ్లాస్ ఎఫెక్ట్","ఆన్","ఆఫ్"], kn:["ಗ್ಲಾಸ್ ಎಫೆಕ್ಟ್","ಆನ್","ಆಫ್"], ml:["ഗ്ലാസ് ഇഫക്റ്റ്","ഓൺ","ഓഫ്"]};
+let glassOn = true; try { glassOn = localStorage.getItem("glass:v1") !== "off"; } catch(e) {}
+function renderGlass(){
+  const t = GL_T[lang] || GL_T.en, r = document.documentElement;
+  r.classList.toggle("noglass", !glassOn);
+  $("glT").textContent = "✨ " + t[0]; $("glOn").textContent = t[1]; $("glOff").textContent = t[2];
+  $("glSw").setAttribute("aria-checked", String(glassOn)); $("glSw").setAttribute("aria-label", t[0]);
+  document.querySelectorAll(".gltile").forEach(b => b.classList.toggle("sel", (b.dataset.g === "on") === glassOn));
+}
+function setGlass(v){ glassOn = v; try { localStorage.setItem("glass:v1", v ? "on" : "off"); } catch(e) {} renderGlass(); }
+$("glSw").addEventListener("click", () => setGlass(!glassOn));
+document.querySelectorAll(".gltile").forEach(b => b.addEventListener("click", () => setGlass(b.dataset.g === "on")));
+renderGlass();
 render();
 $("list").addEventListener("click", e => {
   const tp = e.target.closest("[data-trip]"); if (tp){ openPage("trip", tp.dataset.trip); return; }
@@ -1130,7 +1170,7 @@ function applyLang(){
   $("profBtn").title = tr("profile"); $("profBtn").setAttribute("aria-label", tr("profile"));
   renderLangMenu(); updateAvatar();
   $("dTitle").textContent = tr("appTitle"); $("accLangT").textContent = "🌐 " + tr("lang");
-  $("accThemeT").textContent = "🌓 " + tr("themeTip"); $("dProf").textContent = "👤 " + tr("profile"); $("dGame").textContent = "🎮 " + tr("game"); $("dFb").textContent = "💬 " + tr("fbTitle"); $("dHist").textContent = "🕘 " + tr("histMenu");
+  $("accThemeT").textContent = "🌓 " + tr("themeTip"); try { renderGlass(); } catch(e) {} $("dProf").textContent = "👤 " + tr("profile"); $("dGame").textContent = "🎮 " + tr("game"); $("dFb").textContent = "💬 " + tr("fbTitle"); $("dHist").textContent = "🕘 " + tr("histMenu");
   if (!$("page").hidden) renderPage();
   if (!$("notice").hidden) renderNotice();
   applyTheme();
