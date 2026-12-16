@@ -488,6 +488,7 @@ html:root.noglass .chip:not([aria-pressed="true"]),html:root.noglass .rt:not([ar
 .gmctl span{flex:none;font-variant-numeric:tabular-nums}
 #glassList .glprev{padding:6px 6px 8px}
 #glassList .gltile b{font-weight:700}
+.nmk-note{margin:0 0 10px;padding:9px 12px;border-radius:12px;background:var(--soft);color:var(--ink);font-size:.88rem}
 </style>
 </head>
 <body>
@@ -541,14 +542,14 @@ html:root.noglass .chip:not([aria-pressed="true"]),html:root.noglass .rt:not([ar
   <div class="accbody" id="langmenu" role="menu"></div>
   <button class="acc" id="accTheme" aria-expanded="false" aria-controls="themeList"><span id="accThemeT"></span><span class="accv" id="accThemeV"></span><span class="chev">▾</span></button>
   <div class="accbody" id="themeList" role="menu"></div>
-  <div class="dsec"></div>
-  <button class="lm" id="dHist"></button>
-  <button class="lm" id="dFb"></button>
-  <button class="lm" id="dGame"></button>
   <div id="glWrap">
     <button class="acc" id="accGlass" aria-expanded="false" aria-controls="glassList"><span id="glT"></span><span class="accv" id="glSt"></span><span class="chev">▾</span></button>
     <div class="accbody" id="glassList" role="menu"></div>
   </div>
+  <div class="dsec"></div>
+  <button class="lm" id="dHist"></button>
+  <button class="lm" id="dFb"></button>
+  <button class="lm" id="dGame"></button>
   <button class="lm" id="dProf"></button>
 </aside>
 <div id="game" hidden role="dialog" aria-modal="true" aria-label="Bus Dash">
@@ -1091,8 +1092,6 @@ $("glassList").addEventListener("click", e => {
   const o = e.target.closest("[data-gl]"); if (o){ setGlass(o.dataset.gl === "on"); return; }
   if (e.target.closest("#glView")){ closeDrawer(); openPage("glass"); }
 });
-function placeGlass(){ const w = $("glWrap"), site = $("dSite"); if (w && site && w.nextElementSibling !== site) site.parentNode.insertBefore(w, site); }
-setTimeout(placeGlass, 0); window.addEventListener("load", placeGlass); setTimeout(placeGlass, 600);
 renderGlass();
 render();
 $("list").addEventListener("click", e => {
@@ -1324,37 +1323,62 @@ let seenMsg = "", pageArg = null, pageKind = null, fb = {easy:"", times:"", chan
 const FB_Q = "fbq:v1";
 function openPage(kind, arg){ pageKind = kind; pageArg = arg; seenMsg = ""; fbDone = ""; $("page").hidden = false; $("page").scrollTop = 0; renderPage(); }
 function closePage(){ $("page").hidden = true; pageKind = null; }
+
+// ---- Tiruchengode bus stand: departures to other towns (source: ticketogetlost.com, TNSTC timings) ----
+const TCG = [
+ {id:"att", ta:"ஆத்தூர்", en:"Attur", via:{ta:"வழி: இராசிபுரம் – மெட்டாலா – மல்லியக்கரை", en:"via Rasipuram – Mettala – Malliakkarai"}, info:{ta:"சுமார் 3 மணி 15 நிமிடம்", en:"about 3 h 15 min"},
+  t:"02:10, 04:40, 05:20, 05:45, 07:10, 08:40, 09:45, 10:20, 10:50, 11:00, 11:20, 12:00, 12:10, 12:45, 13:00, 13:10, 13:30, 13:40, 14:10, 14:30, 15:00, 15:10, 15:40, 15:50, 16:00, 16:30, 17:00, 17:10, 17:15, 18:20, 20:20"},
+ {id:"erd", ta:"ஈரோடு", en:"Erode", info:{ta:"20 கி.மீ · சுமார் 40 நிமிடம்", en:"20 km · about 40 min"},
+  note:{ta:"மகளிர் இலவச பேருந்து நேரங்கள் · 04:50 முதல் 21:50 வரை ஒவ்வொரு 20–30 நிமிடத்துக்கு ஒரு பேருந்து", en:"Women free bus timings · a bus every 20–30 min from 04:50 to 21:50"},
+  t:"04:50, 05:40, 05:45, 05:55, 06:30, 06:40, 06:50, 07:00, 07:20, 07:30, 07:45, 07:50, 07:55, 08:05, 08:15, 08:30, 08:40, 08:45, 08:50, 08:55, 09:00, 09:05, 09:20, 09:30, 09:50, 10:20, 10:30, 10:55, 11:45, 11:50, 12:20, 12:30, 12:35, 12:40, 13:00, 13:15, 13:20, 13:25, 14:15, 14:20, 14:50, 15:00, 15:05, 15:30, 16:15, 16:40, 17:00, 17:20, 17:50, 18:00, 18:10, 18:15, 18:50, 19:40, 20:20, 20:30, 21:15, 21:45, 21:55"},
+ {id:"pal", ta:"பழனி", en:"Palani", via:{ta:"வழி: கொக்கராயன்பேட்டை – ஈரோடு – காங்கேயம் – தாராபுரம்", en:"via Kokkarayanpettai – Erode – Kangeyam – Dharapuram"}, info:{ta:"135 கி.மீ · சுமார் 3 மணி 40 நிமிடம்", en:"135 km · about 3 h 40 min"}, t:"05:30"},
+ {id:"jed", ta:"ஜேடர்பாளையம்", en:"Jedarpalayam", via:{ta:"வழி: சோளசிராமணி", en:"via Solasiramani"}, info:{ta:"30 கி.மீ · சுமார் 1 மணி", en:"30 km · about 1 h"},
+  t:"05:50, 06:50, 09:20, 10:00, 11:00, 12:00, 13:15, 14:10, 14:45, 15:20, 16:30, 17:10, 18:15, 19:40, 21:10"},
+ {id:"kar", ta:"கரூர்", en:"Karur", via:{ta:"வழி: பரமத்தி வேலூர் – மன்மங்கலம்", en:"via Paramathi Velur – Manmangalam"}, info:{ta:"60 கி.மீ · சுமார் 1 மணி 45 நிமிடம்", en:"60 km · about 1 h 45 min"},
+  t:"05:00, 07:00, 07:10, 08:00, 09:20, 09:50, 10:40, 11:20, 11:30, 12:20, 13:20, 16:45, 18:20, 18:45, 19:45"}
+];
+const TCG_TITLE = {ta:"திருச்செங்கோடு", en:"Tiruchengode", hi:"तिरुचेंगोडे", te:"తిరుచెంగోడు", kn:"ತಿರುಚೆಂಗೋಡು", ml:"തിരുച്ചെങ്കോട്"};
+let tcgSel = null;
 let nmkSel = null;
 const nmkN = o => lang === "ta" ? o.ta : o.en;
-const nmkMins = x => { const m = /(\d+)\.(\d+)\s*(AM|PM)/.exec(x); return (+m[1] % 12 + (m[3] === "PM" ? 12 : 0)) * 60 + +m[2]; };
+const nmkMins = x => { const m = /(\d+)[.:](\d+)\s*(AM|PM)?/.exec(x); return m[3] ? (+m[1] % 12 + (m[3] === "PM" ? 12 : 0)) * 60 + +m[2] : +m[1] * 60 + +m[2]; };
 const nmkFmt = m => { const h = Math.floor(m / 60); return String(h % 12 || 12).padStart(2, "0") + ":" + String(m % 60).padStart(2, "0") + " " + (h < 12 ? "AM" : "PM"); };
 const nmkTimes = d => d.t.split(",").map(nmkMins).sort((a, b) => a - b);
 function nmkNext(arr){ const n = new Date(), cur = n.getHours() * 60 + n.getMinutes(); const x = arr.find(m => m >= cur); return x === undefined ? null : x; }
-function nmkHtml(){
-  const ta = lang === "ta";
-  const L = ta ? {from:"நாமக்கல் பேருந்து நிலையத்திலிருந்து புறப்படும் நேரம்", buses:"பேருந்துகள்", next:"அடுத்து", none:"இன்று இனி இல்லை", all:"‹ அனைத்து ஊர்கள்", nextBus:"அடுத்த பேருந்து", noMore:"இன்றைக்கு இனி பேருந்து இல்லை. நாளை முதல் பேருந்து", src:"தகவல்: Flower Tech – Bus Timings Info. நேரங்கள் மாறுபடலாம்."}
-                  : {from:"Departure times from Namakkal bus stand", buses:"buses", next:"Next", none:"None left today", all:"‹ All destinations", nextBus:"Next bus", noMore:"No more buses today. First bus tomorrow", src:"Source: Flower Tech – Bus Timings Info. Times may vary."};
-  const d = NMK.find(x => x.id === nmkSel), pre = ta ? "நாமக்கல் ➔ " : "Namakkal ➔ ";
+const STAND_L = {ta:{buses:"பேருந்துகள்", next:"அடுத்து", none:"இன்று இனி இல்லை", all:"‹ அனைத்து ஊர்கள்", nextBus:"அடுத்த பேருந்து", noMore:"இன்றைக்கு இனி பேருந்து இல்லை. நாளை முதல் பேருந்து"},
+  en:{buses:"buses", next:"Next", none:"None left today", all:"‹ All destinations", nextBus:"Next bus", noMore:"No more buses today. First bus tomorrow"}};
+function standHtml(c){
+  const k = lang === "ta" ? "ta" : "en", L = STAND_L[k], pre = c.pre[k], at = c.attr, d = c.list.find(x => x.id === c.sel);
   if (!d){
-    return `<div class="nmk-from">${L.from}</div><div class="nmk-grid">` + NMK.map(x => {
+    return `<div class="nmk-from">${c.from[k]}</div><div class="nmk-grid">` + c.list.map(x => {
       const a = nmkTimes(x), nx = nmkNext(a);
-      return `<button class="nmk-card" data-nmk="${x.id}"><b>${pre}${nmkN(x)}</b>${x.via ? `<span class="nmk-via">${nmkN(x.via)}</span>` : ""}<span class="nmk-meta">${a.length} ${L.buses} · ${L.next}: <b>${nx === null ? L.none : nmkFmt(nx)}</b></span></button>`;
-    }).join("") + `</div><div class="nmk-src">${L.src}</div>`;
+      return `<button class="nmk-card" data-${at}="${x.id}"><b>${pre}${nmkN(x)}</b>${x.via ? `<span class="nmk-via">${nmkN(x.via)}</span>` : ""}${x.info ? `<span class="nmk-via">${nmkN(x.info)}</span>` : ""}<span class="nmk-meta">${a.length} ${L.buses} · ${L.next}: <b>${nx === null ? L.none : nmkFmt(nx)}</b></span></button>`;
+    }).join("") + `</div><div class="nmk-src">${c.src[k]}</div>`;
   }
   const a = nmkTimes(d), nx = nmkNext(a), n = new Date(), cur = n.getHours() * 60 + n.getMinutes();
-  let html = `<button class="chip" data-nmk-back="1">${L.all}</button>
-    <h3 class="nmk-h">${pre}${nmkN(d)}</h3>${d.via ? `<div class="nmk-via">${nmkN(d.via)}</div>` : ""}
-    <div class="nmk-next">${L.nextBus}: <b>${nx === null ? L.noMore + " " + nmkFmt(a[0]) : nmkFmt(nx)}</b> · ${a.length} ${L.buses}</div>`;
+  let html = `<button class="chip" data-${at}-back="1">${L.all}</button>
+    <h3 class="nmk-h">${pre}${nmkN(d)}</h3>${d.via ? `<div class="nmk-via">${nmkN(d.via)}</div>` : ""}${d.info ? `<div class="nmk-via">${nmkN(d.info)}</div>` : ""}
+    <div class="nmk-next">${L.nextBus}: <b>${nx === null ? L.noMore + " " + nmkFmt(a[0]) : nmkFmt(nx)}</b> · ${a.length} ${L.buses}</div>${d.note ? `<div class="nmk-note">${nmkN(d.note)}</div>` : ""}`;
   let lo = 0;
   NMK_P.forEach(([lim, tn, en, ic]) => {
     const g = a.filter(m => m >= lo && m < lim); lo = lim; if (!g.length) return;
-    html += `<div class="nmk-sec"><div class="nmk-pn">${ic} ${ta ? tn : en}</div><div class="nmk-pills">` +
+    html += `<div class="nmk-sec"><div class="nmk-pn">${ic} ${k === "ta" ? tn : en}</div><div class="nmk-pills">` +
       g.map(m => `<span class="nmk-t${m < cur ? " past" : ""}${m === nx ? " nx" : ""}">${nmkFmt(m)}</span>`).join("") + `</div></div>`;
   });
-  return html + `<div class="nmk-src">${L.src}</div>`;
+  return html + `<div class="nmk-src">${c.src[k]}</div>`;
 }
+const NMK_CFG = () => ({list:NMK, sel:nmkSel, attr:"nmk", from:{ta:"நாமக்கல் பேருந்து நிலையத்திலிருந்து புறப்படும் நேரம்", en:"Departure times from Namakkal bus stand"}, pre:{ta:"நாமக்கல் ➔ ", en:"Namakkal ➔ "}, src:{ta:"தகவல்: Flower Tech – Bus Timings Info. நேரங்கள் மாறுபடலாம்.", en:"Source: Flower Tech – Bus Timings Info. Times may vary."}});
+const TCG_CFG = () => ({list:TCG, sel:tcgSel, attr:"tcg", from:{ta:"திருச்செங்கோடு பேருந்து நிலையத்திலிருந்து புறப்படும் நேரம்", en:"Departure times from Tiruchengode bus stand"}, pre:{ta:"திருச்செங்கோடு ➔ ", en:"Tiruchengode ➔ "}, src:{ta:"தகவல்: ticketogetlost.com (TNSTC). நேரங்கள் மாறுபடலாம்.", en:"Source: ticketogetlost.com (TNSTC). Times may vary."}});
+function nmkHtml(){ return standHtml(NMK_CFG()); }
+function tcgHtml(){ return standHtml(TCG_CFG()); }
 function renderNmkTab(){ const el = $("route3"); if (el && !el.hidden) el.innerHTML = nmkHtml(); }
+function renderTcgTab(){ const el = $("route4"); if (el && !el.hidden) el.innerHTML = tcgHtml(); }
 document.addEventListener("click", e => {
+  if (e.target.closest("#route4")){
+    const c = e.target.closest("[data-tcg]"); if (c){ tcgSel = c.dataset.tcg; renderTcgTab(); window.scrollTo(0, 0); return; }
+    if (e.target.closest("[data-tcg-back]")){ tcgSel = null; renderTcgTab(); window.scrollTo(0, 0); }
+    return;
+  }
   if (!e.target.closest("#route3")) return;
   const c = e.target.closest("[data-nmk]"); if (c){ nmkSel = c.dataset.nmk; renderNmkTab(); window.scrollTo(0, 0); return; }
   if (e.target.closest("[data-nmk-back]")){ nmkSel = null; renderNmkTab(); window.scrollTo(0, 0); }
@@ -2353,11 +2377,11 @@ setTimeout(() => { const s = $("splash"); s.classList.add("hide"); setTimeout(()
 
     var css = document.createElement("style");
     css.textContent =
-      "#barRow{position:relative;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:12px 0 8px;font-size:14px;width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}#barRow::-webkit-scrollbar{display:none}#rtTabs,#barRow #chips{display:contents}#barRow [data-r=\"1\"]{order:1}#barRow #chips>*{order:2}#barRow [data-r=\"2\"],#barRow [data-r=\"3\"]{order:3}#barRow [data-r=\"2\"]{margin-left:6px}#barRow .chip{flex:none;white-space:nowrap;padding:10px 16px;font-size:14px;font-weight:600}.wrap.r2 #chips{display:none!important}" +
+      "#barRow{position:relative;display:flex;flex-wrap:nowrap;align-items:center;gap:8px;padding:12px 0 8px;font-size:14px;width:100%;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x pan-y}#barRow::-webkit-scrollbar{display:none}#rtTabs,#barRow #chips{display:contents}#barRow [data-r=\"1\"]{order:1}#barRow #chips>*{order:2}#barRow [data-r=\"2\"],#barRow [data-r=\"3\"],#barRow [data-r=\"4\"]{order:3}#barRow [data-r=\"2\"]{margin-left:6px}#barRow .chip{flex:none;white-space:nowrap;padding:10px 16px;font-size:14px;font-weight:600}.wrap.r2 #chips{display:none!important}" +
       ".rt{flex:none;white-space:nowrap;text-align:center;scroll-snap-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}" +
       ".rt[aria-pressed='true']{background:var(--green);border-color:var(--green);color:var(--bg)}" +
-      ".wrap.r2>*:not(.appbar):not(#barRow):not(#route2):not(#route3){display:none!important}" +
-      "#route2[hidden],#route3[hidden]{display:none}#route3{padding-top:12px}" +
+      ".wrap.r2>*:not(.appbar):not(#barRow):not(#route2):not(#route3):not(#route4){display:none!important}" +
+      "#route2[hidden],#route3[hidden],#route4[hidden]{display:none}#route3,#route4{padding-top:12px}" +
       ".r2-hero{background:linear-gradient(135deg,#0f5c45,#22a07a);color:#fff;border-radius:20px;padding:18px 18px 16px;margin-bottom:14px;box-shadow:0 10px 26px rgba(15,92,69,.35)}" +
       ".r2-route{font-size:1.15rem;font-weight:800}.r2-via{opacity:.88;font-size:.86rem;margin:3px 0 12px}.r2-lbl{opacity:.85;font-size:.8rem}" +
       ".r2-big{font-size:2.3rem;font-weight:800;line-height:1.15;margin:2px 0}.r2-in{font-size:.95rem;font-weight:600}" +
@@ -2369,14 +2393,15 @@ setTimeout(() => { const s = $("splash"); s.classList.add("hide"); setTimeout(()
     document.head.appendChild(css);
 
     var tabs = document.createElement("div"); tabs.id = "rtTabs"; tabs.setAttribute("role", "group");
-    tabs.innerHTML = '<button class="rt" type="button" data-r="1" aria-pressed="true"></button><button class="rt" type="button" data-r="2" aria-pressed="false"></button><button class="rt" type="button" data-r="3" aria-pressed="false"></button>';
+    tabs.innerHTML = '<button class="rt" type="button" data-r="1" aria-pressed="true"></button><button class="rt" type="button" data-r="2" aria-pressed="false"></button><button class="rt" type="button" data-r="3" aria-pressed="false"></button><button class="rt" type="button" data-r="4" aria-pressed="false"></button>';
     var chipsEl = document.getElementById("chips");                                   // route switch sits just under the search box
     if (chipsEl && chipsEl.parentNode) chipsEl.parentNode.insertBefore(tabs, chipsEl); else head.parentNode.insertBefore(tabs, head.nextSibling);
     var sec = document.createElement("section"); sec.id = "route2"; sec.hidden = true; sec.setAttribute("aria-label", "Erode - Perundurai");
     tabs.parentNode.insertBefore(sec, tabs.nextSibling);
     var sec3 = document.createElement("section"); sec3.id = "route3"; sec3.hidden = true; sec3.setAttribute("aria-label", "Namakkal"); sec.parentNode.insertBefore(sec3, sec.nextSibling);
+    var sec4 = document.createElement("section"); sec4.id = "route4"; sec4.hidden = true; sec4.setAttribute("aria-label", "Tiruchengode"); sec3.parentNode.insertBefore(sec4, sec3.nextSibling);
     var barRow = document.createElement("div"); barRow.id = "barRow"; tabs.parentNode.insertBefore(barRow, tabs); barRow.appendChild(tabs); if (chipsEl) barRow.appendChild(chipsEl);
-    var b1 = tabs.querySelector('[data-r="1"]'), b2 = tabs.querySelector('[data-r="2"]'), b3 = tabs.querySelector('[data-r="3"]'), lastKey = "", last3 = "";
+    var b1 = tabs.querySelector('[data-r="1"]'), b2 = tabs.querySelector('[data-r="2"]'), b3 = tabs.querySelector('[data-r="3"]'), b4 = tabs.querySelector('[data-r="4"]'), lastKey = "", last3 = "", last4 = "";
 
     function placeNames() { try { var l = lg(), p = PLACE && PLACE[l]; if (p) return p[0] + " ⇄ " + p[1]; } catch (e) {} return "இறையமங்கலம் ⇄ திருச்செங்கோடு"; }
     function fit() {}
@@ -2385,8 +2410,10 @@ setTimeout(() => { const s = $("splash"); s.classList.add("hide"); setTimeout(()
       if (b1.textContent !== placeNames()) { b1.textContent = placeNames(); ch = true; }
       if (b2.textContent !== t.r) { b2.textContent = t.r; ch = true; }
       var t3 = "🚏 " + NMK_TITLE[LI[l]].split(" ")[0]; if (b3.textContent !== t3) { b3.textContent = t3; ch = true; }
+      var t4 = "🚏 " + TCG_TITLE[l]; if (b4.textContent !== t4) { b4.textContent = t4; ch = true; }
       if (ch || tabs.scrollWidth > tabs.clientWidth + 1) fit();
       if (!sec3.hidden) { var k3 = l + "|" + now + "|" + nmkSel; if (k3 !== last3) { last3 = k3; renderNmkTab(); } }
+      if (!sec4.hidden) { var k4 = l + "|" + now + "|" + tcgSel; if (k4 !== last4) { last4 = k4; renderTcgTab(); } }
       if (sec.hidden || key === lastKey) return; lastKey = key;
       var ni = nextIndex(now), hero, d;
       if (ni < 0) hero = '<div class="r2-lbl">' + t.over + '</div><div class="r2-lbl" style="margin-top:8px">' + t.tom + '</div><div class="r2-big">' + F(TIMES[0]) + '</div>';
@@ -2401,10 +2428,10 @@ setTimeout(() => { const s = $("splash"); s.classList.add("hide"); setTimeout(()
       sec.innerHTML = '<div class="r2-hero"><div class="r2-route">' + t.r + '</div><div class="r2-via">' + t.bus + '</div>' + hero + '</div><div class="r2-h">' + t.all + ' (' + TIMES.length + ')</div>' + list;
     }
     function show(r) {
-      var two = r === "2", nm = r === "3"; wrap.classList.toggle("r2", two || nm); sec.hidden = !two; sec3.hidden = !nm; if (nm) nmkSel = null;
-      b1.setAttribute("aria-pressed", String(!two && !nm)); b2.setAttribute("aria-pressed", String(two)); b3.setAttribute("aria-pressed", String(nm)); lastKey = ""; last3 = ""; paint();
+      var two = r === "2", nm = r === "3", tc = r === "4"; wrap.classList.toggle("r2", two || nm || tc); sec.hidden = !two; sec3.hidden = !nm; sec4.hidden = !tc; if (nm) nmkSel = null; if (tc) tcgSel = null;
+      b1.setAttribute("aria-pressed", String(!two && !nm && !tc)); b2.setAttribute("aria-pressed", String(two)); b3.setAttribute("aria-pressed", String(nm)); b4.setAttribute("aria-pressed", String(tc)); lastKey = ""; last3 = ""; last4 = ""; paint();
       try { var act = tabs.querySelector("[aria-pressed='true']"); if (act) barRow.scrollTo({ left: Math.max(0, act.offsetLeft - 16), behavior: "smooth" }); } catch (e) {}
-      if (two || nm) window.scrollTo(0, 0);
+      if (two || nm || tc) window.scrollTo(0, 0);
     }
     tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-r]"); if (b) show(b.getAttribute("data-r")); });
 
@@ -2426,6 +2453,13 @@ setTimeout(() => { const s = $("splash"); s.classList.add("hide"); setTimeout(()
           cards.push('<button class="nmk-card" data-qr="n:' + d.id + '"><b>🚏 ' + (ta ? "நாமக்கல் ➔ " : "Namakkal ➔ ") + nmkN(d) + '</b>' + (d.via ? '<span class="nmk-via">' + nmkN(d.via) + '</span>' : '') +
             '<span class="nmk-meta">' + a.length + ' ' + (ta ? "பேருந்துகள்" : "buses") + ' · ' + (ta ? "அடுத்து" : "Next") + ': <b>' + (nx === null ? (ta ? "இன்று இனி இல்லை" : "None left today") : nmkFmt(nx)) + '</b></span></button>');
         });
+        TCG.forEach(function (d) {
+          var hay = [d.ta, d.en, d.via && d.via.ta, d.via && d.via.en, "திருச்செங்கோடு", "tiruchengode", "thiruchengode", "tiruchengodu", "திருச்செங்கோடு பேருந்து நிலையம்"].join(" ");
+          if (!qMatch(hay, q)) return;
+          var a = nmkTimes(d), nx = nmkNext(a);
+          cards.push('<button class="nmk-card" data-qr="t:' + d.id + '"><b>🚏 ' + (ta ? "திருச்செங்கோடு ➔ " : "Tiruchengode ➔ ") + nmkN(d) + '</b>' + (d.via ? '<span class="nmk-via">' + nmkN(d.via) + '</span>' : '') +
+            '<span class="nmk-meta">' + a.length + ' ' + (ta ? "பேருந்துகள்" : "buses") + ' · ' + (ta ? "அடுத்து" : "Next") + ': <b>' + (nx === null ? (ta ? "இன்று இனி இல்லை" : "None left today") : nmkFmt(nx)) + '</b></span></button>');
+        });
         var t2 = N[l], h2 = Object.keys(N).map(function (k) { return N[k].r + " " + N[k].bus; }).join(" ") + " perundurai erode mullamparappu பெருந்துறை ஈரோடு முள்ளாம்பரப்பு";
         if (qMatch(h2, q)) {
           var ni = nextIndex(nowMin());
@@ -2441,7 +2475,7 @@ setTimeout(() => { const s = $("splash"); s.classList.add("hide"); setTimeout(()
     qres.addEventListener("click", function (e) {
       var c = e.target.closest("[data-qr]"); if (!c) return; var v = c.getAttribute("data-qr");
       if (qIn) { qIn.value = ""; qIn.dispatchEvent(new Event("input")); }
-      if (v === "e") show("2"); else { show("3"); nmkSel = v.slice(2); last3 = ""; paint(); }
+      if (v === "e") show("2"); else if (v.charAt(0) === "t") { show("4"); tcgSel = v.slice(2); last4 = ""; paint(); } else { show("3"); nmkSel = v.slice(2); last3 = ""; paint(); }
       window.scrollTo(0, 0);
     });
     window.addEventListener("resize", fit); paint(); setInterval(function () { paint(); runSearch(); }, 1500);
