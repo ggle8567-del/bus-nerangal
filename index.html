@@ -1326,6 +1326,10 @@ function closePage(){ $("page").hidden = true; pageKind = null; }
 
 // ---- Tiruchengode bus stand: departures to other towns (source: ticketogetlost.com, TNSTC timings) ----
 const TCG = [
+ {id:"slm", ta:"சேலம்", en:"Salem", info:{ta:"வெற்றி பயணம் · TNSTC சாதாரண (non-AC) பேருந்து", en:"Vetri Payanam · TNSTC non-AC bus"},
+  note:{ta:"மகளிர் இலவச பயணம் (வெற்றி பயணம் திட்டம்)", en:"Free travel for women (Vetri Payanam scheme)"},
+  src:{ta:"தகவல்: mytnstc.com – வெற்றி பயணம் TNSTC நேரங்கள். நேரங்கள் மாறுபடலாம்.", en:"Source: mytnstc.com – Vetri Payanam TNSTC timings. Times may vary."},
+  t:"4:00 AM, 4:30 AM, 5:01 AM, 5:20 AM, 5:35 AM, 6:07 AM, 6:42 AM, 6:55 AM, 7:15 AM, 7:35 AM, 8:10 AM, 8:32 AM, 9:00 AM, 9:16 AM, 9:50 AM, 10:11 AM, 10:35 AM, 10:48 AM, 10:52 AM, 11:36 AM, 11:50 AM, 11:58 AM, 12:19 PM, 12:32 PM, 12:40 PM, 1:10 PM, 1:15 PM, 1:31 PM, 1:54 PM, 1:57 PM, 2:30 PM, 2:34 PM, 2:50 PM, 3:17 PM, 3:45 PM, 4:07 PM, 4:24 PM, 4:48 PM, 5:02 PM, 5:33 PM, 5:59 PM, 6:35 PM, 6:45 PM, 7:04 PM, 7:25 PM, 7:52 PM, 8:17 PM, 9:13 PM, 9:30 PM, 9:40 PM, 10:35 PM, 11:15 PM"},
  {id:"att", ta:"ஆத்தூர்", en:"Attur", via:{ta:"வழி: இராசிபுரம் – மெட்டாலா – மல்லியக்கரை", en:"via Rasipuram – Mettala – Malliakkarai"}, info:{ta:"சுமார் 3 மணி 15 நிமிடம்", en:"about 3 h 15 min"},
   t:"02:10, 04:40, 05:20, 05:45, 07:10, 08:40, 09:45, 10:20, 10:50, 11:00, 11:20, 12:00, 12:10, 12:45, 13:00, 13:10, 13:30, 13:40, 14:10, 14:30, 15:00, 15:10, 15:40, 15:50, 16:00, 16:30, 17:00, 17:10, 17:15, 18:20, 20:20"},
  {id:"erd", ta:"ஈரோடு", en:"Erode", info:{ta:"20 கி.மீ · சுமார் 40 நிமிடம்", en:"20 km · about 40 min"},
@@ -1365,7 +1369,7 @@ function standHtml(c){
     html += `<div class="nmk-sec"><div class="nmk-pn">${ic} ${k === "ta" ? tn : en}</div><div class="nmk-pills">` +
       g.map(m => `<span class="nmk-t${m < cur ? " past" : ""}${m === nx ? " nx" : ""}">${nmkFmt(m)}</span>`).join("") + `</div></div>`;
   });
-  return html + `<div class="nmk-src">${c.src[k]}</div>`;
+  return html + `<div class="nmk-src">${(d.src||c.src)[k]}</div>`;
 }
 const NMK_CFG = () => ({list:NMK, sel:nmkSel, attr:"nmk", from:{ta:"நாமக்கல் பேருந்து நிலையத்திலிருந்து புறப்படும் நேரம்", en:"Departure times from Namakkal bus stand"}, pre:{ta:"நாமக்கல் ➔ ", en:"Namakkal ➔ "}, src:{ta:"தகவல்: Flower Tech – Bus Timings Info. நேரங்கள் மாறுபடலாம்.", en:"Source: Flower Tech – Bus Timings Info. Times may vary."}});
 const TCG_CFG = () => ({list:TCG, sel:tcgSel, attr:"tcg", from:{ta:"திருச்செங்கோடு பேருந்து நிலையத்திலிருந்து புறப்படும் நேரம்", en:"Departure times from Tiruchengode bus stand"}, pre:{ta:"திருச்செங்கோடு ➔ ", en:"Tiruchengode ➔ "}, src:{ta:"தகவல்: ticketogetlost.com (TNSTC). நேரங்கள் மாறுபடலாம்.", en:"Source: ticketogetlost.com (TNSTC). Times may vary."}});
